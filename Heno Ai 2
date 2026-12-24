@@ -1,0 +1,36 @@
+
+name: Build Heno AI Music APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download source
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Create Android project
+        run: |
+          flutter create --project-name heno_ai_music --org com.heno --platforms android app
+          cp lib/main.dart app/lib/main.dart
+
+      - name: Build APK
+        run: |
+          cd app
+          flutter build apk --release
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Heno-AI-Music-APK
+          path: app/build/app/outputs/flutter-apk/app-release.apk
