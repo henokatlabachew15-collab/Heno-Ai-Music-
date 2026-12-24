@@ -1,0 +1,124 @@
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const HenoApp());
+}
+
+class HenoApp extends StatelessWidget {
+  const HenoApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Heno AI Music',
+      theme: ThemeData.dark().copyWith(
+        scaffoldBackgroundColor: Colors.black,
+        colorScheme: const ColorScheme.dark(
+          primary: Colors.amber,
+          secondary: Colors.amber,
+        ),
+      ),
+      home: const HomePage(),
+    );
+  }
+}
+
+class HomePage extends StatefulWidget {
+  const HomePage({super.key});
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  final lyrics = TextEditingController();
+  String style = 'Dhaanto';
+  String language = 'Somali';
+  String message = 'Create your first AI song!';
+
+  @override
+  void dispose() {
+    lyrics.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('HENO AI MUSIC',
+          style: TextStyle(
+            color: Colors.amber,
+            fontWeight: FontWeight.bold)),
+        backgroundColor: Colors.black,
+        centerTitle: true,
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(22),
+        children: [
+          const Icon(Icons.graphic_eq,
+            size: 90, color: Colors.amber),
+          const Text('AI MUSIC CREATOR',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 25,
+              fontWeight: FontWeight.bold,
+              color: Colors.amber)),
+          const SizedBox(height: 25),
+          TextField(
+            controller: lyrics,
+            maxLines: 6,
+            decoration: const InputDecoration(
+              labelText: 'Write your song lyrics',
+              border: OutlineInputBorder()),
+          ),
+          const SizedBox(height: 18),
+          DropdownButtonFormField<String>(
+            value: language,
+            decoration: const InputDecoration(
+              labelText: 'Language'),
+            items: ['Somali', 'Amharic', 'English']
+                .map((v) => DropdownMenuItem(
+                  value: v, child: Text(v))).toList(),
+            onChanged: (v) =>
+                setState(() => language = v!),
+          ),
+          const SizedBox(height: 18),
+          DropdownButtonFormField<String>(
+            value: style,
+            decoration: const InputDecoration(
+              labelText: 'Music style'),
+            items: ['Dhaanto', 'Reggae', 'Hip-hop',
+              'Pop', 'Romantic', 'Traditional']
+                .map((v) => DropdownMenuItem(
+                  value: v, child: Text(v))).toList(),
+            onChanged: (v) =>
+                setState(() => style = v!),
+          ),
+          const SizedBox(height: 25),
+          ElevatedButton.icon(
+            onPressed: () {
+              setState(() {
+                message = lyrics.text.trim().isEmpty
+                  ? 'Please enter your lyrics.'
+                  : 'Your $style song is ready for AI generation setup!';
+              });
+            },
+            icon: const Icon(Icons.auto_awesome),
+            label: const Text('CREATE AI SONG'),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.amber,
+              foregroundColor: Colors.black,
+              padding: const EdgeInsets.all(17)),
+          ),
+          const SizedBox(height: 20),
+          Text(message,
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: Colors.amber)),
+        ],
+      ),
+    );
+  }
+}
